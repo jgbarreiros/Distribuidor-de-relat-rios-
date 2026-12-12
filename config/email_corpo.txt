@@ -1,0 +1,12 @@
+Prezado(a),
+
+Encaminhamos, em anexo, o relatório de exposição de dados referente à unidade {unidade}.
+
+O documento está criptografado. A descriptografia deve ser feita com a chave privada
+correspondente à chave pública cadastrada para a unidade.
+
+Esta notificação não atribui responsabilidades; seu objetivo é preventivo e orientativo.
+
+Atenciosamente,
+
+Equipe CSIRT

@@ -1,0 +1,27 @@
+# Configuração e dados locais — NUNCA versionar
+config/.env
+config/.env.*
+!config/.env.example
+config/*.bak*
+config/*.xlsx
+!config/integrantes.modelo.xlsx
+config/emails_unidade.csv
+config/email_assinatura.html
+config/email_logo.*
+chaves/
+chaves_publicas/*
+entrada/*
+processados/*
+temporarios/*
+banco/*
+logs/*
+!*/.gitkeep
+*.pem
+*.cco
+*.enc
+*.db
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
