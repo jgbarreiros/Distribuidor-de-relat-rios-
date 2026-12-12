@@ -20,7 +20,21 @@ navegador ──HTTP:80──▶ nginx (allowlist de IPs) ─┬─ /           
                                                  └─ /distribuidor/  ▶ container distribuidor  (Streamlit)
 ```
 
+## Telas
+
+**Os dois sistemas lado a lado no portal:**
+
+![Notifica e Distribuidor lado a lado](docs/lado_a_lado.png)
+
+**Notifica:** resultado da consulta ao SIEM, com quem já foi notificado, quem falta notificar e quem não foi encontrado (senhas mascaradas).
+
+![Notifica](docs/notifica.png)
+
+**Distribuidor:** conferência antes do envio, com responsável, chave e destinatário de cada relatório.
+
 ![Distribuidor](distribuidor/docs/distribuicao.png)
+
+> Telas geradas com dados fictícios.
 
 ## Destaques técnicos
 
