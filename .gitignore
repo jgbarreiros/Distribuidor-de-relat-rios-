@@ -1,27 +1,46 @@
-# Configuração e dados locais — NUNCA versionar
-config/.env
-config/.env.*
-!config/.env.example
-config/*.bak*
-config/*.xlsx
-!config/integrantes.modelo.xlsx
-config/emails_unidade.csv
-config/email_assinatura.html
-config/email_logo.*
-chaves/
-chaves_publicas/*
-entrada/*
-processados/*
-temporarios/*
-banco/*
-logs/*
-!*/.gitkeep
+# Segredos e configuração local — NUNCA versionar
+.env
+**/.env
+!**/.env.example
+**/secrets.toml
+
+# Distribuidor: configuração e dados locais
+distribuidor/config/*.bak*
+distribuidor/config/*.xlsx
+distribuidor/config/emails_unidade.csv
+distribuidor/config/email_assinatura.html
+distribuidor/config/email_logo.*
+distribuidor/chaves/
+distribuidor/chaves_publicas/*
+distribuidor/entrada/*
+distribuidor/processados/*
+distribuidor/temporarios/*
+distribuidor/banco/*
+distribuidor/logs/*
+distribuidor/assets/*.png
+
+# Notifica: saídas e logo local
+saida/*
+notifica/logo.png
+notifica/pdf_*/
+
+# Nunca versionar dados de vazamento, relatórios ou chaves
 *.pem
 *.cco
 *.enc
 *.db
+*.pdf
+*.csv
+!distribuidor/config/*.exemplo.csv
+*.xlsx
+!**/.gitkeep
+
+# Pacotes Python locais para build sem internet
+wheels/*.whl
 
 # Python
 .venv/
+venv/
 __pycache__/
+*.pyc
 .pytest_cache/

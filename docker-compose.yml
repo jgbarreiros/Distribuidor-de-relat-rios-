@@ -1,0 +1,74 @@
+# CSIRT — Notifica + Distribuidor numa única aplicação (portal com abas)
+#
+#   navegador ──HTTP:80──▶ nginx (lista de IPs) ─┬─ /              portal (abas)
+#                                                ├─ /notifica/     ▶ notifica:8501
+#                                                └─ /distribuidor/ ▶ distribuidor:8501
+#
+# Antes do primeiro build: veja o README (arquivos notifica/.env e distribuidor/config/.env)
+# Subir:                    sudo docker compose up -d --build
+
+services:
+  notifica:
+    build:
+      context: .
+      dockerfile: notifica/Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+    image: notifica-csirt:final
+    container_name: notifica
+    restart: always         # volta sozinho se cair e quando o servidor religar
+    expose:
+      - "8501"               # só o nginx enxerga o app
+    env_file: notifica/.env  # chaves do Elasticsearch e senha ficam aqui, fora da imagem
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      - ./saida:/saida       # relatórios gravados em disco (opcional, NOTIFICA_SAVE_DISK=1)
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  distribuidor:
+    build:
+      context: .
+      dockerfile: distribuidor/Dockerfile
+      args:
+        APT_MIRROR: ${APT_MIRROR:-}
+    image: distribuidor-csirt:final
+    container_name: distribuidor
+    restart: always         # volta sozinho se cair e quando o servidor religar
+    expose:
+      - "8501"
+    environment:
+      TZ: America/Sao_Paulo
+    volumes:
+      # Dados persistentes do distribuidor (ficam no servidor, fora da imagem)
+      - ./distribuidor/config:/app/config                    # .env do SMTP, planilha, textos do e-mail
+      - ./distribuidor/chaves_publicas:/app/chaves_publicas
+      - ./distribuidor/banco:/app/banco                      # histórico/auditoria (SQLite)
+      - ./distribuidor/entrada:/app/entrada
+      - ./distribuidor/processados:/app/processados
+      - ./distribuidor/temporarios:/app/temporarios
+      - ./distribuidor/logs:/app/logs
+      - ./saida:/saida                                       # mesma pasta do Notifica (opcional)
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  nginx:
+    image: nginx:stable-alpine
+    container_name: csirt-nginx
+    restart: always         # volta sozinho se cair e quando o servidor religar
+    depends_on:
+      - notifica
+      - distribuidor
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/allowed_ips.conf:/etc/nginx/allowed_ips.conf:ro
+      - ./nginx/portal:/usr/share/nginx/portal:ro
+    security_opt:
+      - no-new-privileges:true

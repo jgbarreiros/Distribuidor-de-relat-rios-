@@ -1,0 +1,25 @@
+# O build só precisa do código (e, se houver, das wheels). Dados e segredos ficam FORA da imagem.
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/.pytest_cache/
+**/.env
+**/*.bak*
+.git/
+saida/
+nginx/
+*.md
+**/*.md
+*.zip
+notifica/saida/
+distribuidor/config/
+distribuidor/chaves/
+distribuidor/chaves_publicas/
+distribuidor/banco/
+distribuidor/entrada/
+distribuidor/processados/
+distribuidor/temporarios/
+distribuidor/logs/
+distribuidor/tests/
+notifica/Dockerfile
+distribuidor/Dockerfile
