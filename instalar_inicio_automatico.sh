@@ -16,7 +16,7 @@ DOCKER="$(command -v docker || echo /usr/bin/docker)"
 echo "== Docker na inicialização"
 systemctl enable docker.service containerd.service >/dev/null 2>&1 || systemctl enable docker.service
 systemctl start docker.service
-echo "  ✅ docker habilitado: $(systemctl is-enabled docker.service)"
+echo "  [OK] docker habilitado: $(systemctl is-enabled docker.service)"
 
 echo "== Serviço csirt-notifica"
 cat > /etc/systemd/system/csirt-notifica.service <<UNIT
@@ -42,7 +42,7 @@ UNIT
 systemctl daemon-reload
 systemctl enable csirt-notifica.service >/dev/null
 systemctl start csirt-notifica.service
-echo "  ✅ serviço habilitado: $(systemctl is-enabled csirt-notifica.service) / $(systemctl is-active csirt-notifica.service)"
+echo "  [OK] serviço habilitado: $(systemctl is-enabled csirt-notifica.service) / $(systemctl is-active csirt-notifica.service)"
 
 echo
 "$DOCKER" compose --project-directory "$PASTA" ps

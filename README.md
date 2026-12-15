@@ -24,15 +24,15 @@ navegador ──HTTP:80──▶ nginx (allowlist de IPs) ─┬─ /           
 
 **Os dois sistemas lado a lado no portal:**
 
-![Notifica e Distribuidor lado a lado](docs/lado_a_lado.png)
+![Notifica e Distribuidor lado a lado](docs/lado-a-lado-escuro.png)
 
 **Notifica:** resultado da consulta ao SIEM, com quem já foi notificado, quem falta notificar e quem não foi encontrado (senhas mascaradas).
 
-![Notifica](docs/notifica.png)
+![Notifica](docs/notifica-escuro.png)
 
 **Distribuidor:** conferência antes do envio, com responsável, chave e destinatário de cada relatório.
 
-![Distribuidor](distribuidor/docs/distribuicao.png)
+![Distribuidor](distribuidor/docs/distribuicao-escuro.png)
 
 > Telas geradas com dados fictícios.
 

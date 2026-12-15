@@ -91,7 +91,7 @@ def main(argv=None):
     for c, e in pre:
         print(f"  {c:<22} {e}")
     for c, atual, novo in div:
-        print(f"  ⚠ {c}: planilha tem {atual}, CSV tem {novo} (mantido o da planilha)")
+        print(f"  [AVISO] {c}: planilha tem {atual}, CSV tem {novo} (mantido o da planilha)")
     if sem:
         print("Unidades da planilha sem e-mail no CSV: " + ", ".join(sem))
     if fora:

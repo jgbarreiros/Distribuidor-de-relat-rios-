@@ -26,9 +26,9 @@ def main(argv=None):
         senha = getpass.getpass("Senha da chave privada: ").encode()
         r = criptografia.decifrar(a.chave, a.arquivo, a.saida, senha=senha)
     if not r.ok:
-        print("❌", r.mensagem)
+        print("[ERRO]", r.mensagem)
         return 1
-    print("✅ Relatório decifrado em", r.mensagem)
+    print("[OK] Relatório decifrado em", r.mensagem)
     return 0
 
 

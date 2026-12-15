@@ -4,9 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSIRT · Notifica + Distribuidor</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
 <style>
-  :root { --bg:#0f172a; --bar:#111c33; --card:#1e293b; --borda:#334155; --txt:#f8fafc; --sub:#94a3b8; --pri:#0284c7; }
+  :root { --bg:#0d0d0d; --bar:#141414; --card:#1f1f1f; --borda:#3a3a3a; --txt:#f5f5f5; --sub:#a3a3a3; --pri:#525252; }
   * { box-sizing: border-box; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--txt);
                font-family: "Source Sans Pro", system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -38,26 +37,26 @@
 </head>
 <body>
 <header>
-  <div class="marca">🛡️ CSIRT <small>Resposta a Incidentes</small></div>
+  <div class="marca">CSIRT <small>Resposta a Incidentes</small></div>
   <nav role="tablist">
-    <button role="tab" data-aba="notifica" aria-selected="true">🛡️ Notifica</button>
-    <button role="tab" data-aba="distribuidor" aria-selected="false">🔐 Distribuidor</button>
-    <button role="tab" data-aba="lado" aria-selected="false">◫ Lado a lado</button>
+    <button role="tab" data-aba="notifica" aria-selected="true">Notifica</button>
+    <button role="tab" data-aba="distribuidor" aria-selected="false">Distribuidor</button>
+    <button role="tab" data-aba="lado" aria-selected="false">Lado a lado</button>
   </nav>
   <div class="dir">
-    <button id="recarregar" title="Recarrega só o sistema da aba atual">⟳ Recarregar</button>
-    <a id="novaJanela" href="/notifica/" target="_blank" rel="noopener" title="Abre o sistema da aba atual em outra janela">↗ Nova janela</a>
+    <button id="recarregar" title="Recarrega só o sistema da aba atual">Recarregar</button>
+    <a id="novaJanela" href="/notifica/" target="_blank" rel="noopener" title="Abre o sistema da aba atual em outra janela">Nova janela</a>
   </div>
 </header>
 
 <!-- Os dois sistemas ficam carregados o tempo todo: trocar de aba não perde o que está em andamento. -->
 <main id="area">
   <section class="painel visivel" id="p-notifica">
-    <div class="rotulo">🛡️ Notifica — processamento de vazamentos</div>
+    <div class="rotulo">Notifica — processamento de vazamentos</div>
     <iframe src="/notifica/" title="Notifica" allow="clipboard-write"></iframe>
   </section>
   <section class="painel" id="p-distribuidor">
-    <div class="rotulo">🔐 Distribuidor — cifra os relatórios e envia por e-mail</div>
+    <div class="rotulo">Distribuidor — cifra os relatórios e envia por e-mail</div>
     <iframe src="/distribuidor/" title="Distribuidor" allow="clipboard-write"></iframe>
   </section>
 </main>

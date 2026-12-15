@@ -7,7 +7,7 @@ notificar várias unidades sem nunca expor o relatório original.
 
 > Todos os nomes, unidades, e-mails, matrículas e chaves deste repositório são **fictícios**.
 
-![Tela de distribuição](docs/distribuicao.png)
+![Tela de distribuição](docs/distribuicao-escuro.png)
 
 ## Funcionalidades
 
@@ -27,7 +27,7 @@ notificar várias unidades sem nunca expor o relatório original.
 - **Modo teste**: "só criptografar", com download do `.enc` e sem envio de e-mail.
 - Interface em português, sempre em modo escuro.
 
-![Unidades cadastradas](docs/unidades.png)
+![Unidades cadastradas](docs/unidades-escuro.png)
 
 ## Formato do arquivo `.enc` (DRC1)
 

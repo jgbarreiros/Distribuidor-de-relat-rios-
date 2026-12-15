@@ -134,8 +134,8 @@ def main(argv=None):
     grupos = {"OK": [], "VENCIDO": [], "BLOQUEADO": [], "SEM CERTIFICADO": []}
     for ln in res["linhas"]:
         grupos[ln["status"]].append(ln)
-    titulos = {"OK": "✅ Prontos para cifrar", "VENCIDO": "⚠️ Certificado VENCIDO (será usado com aviso; recomendável renovar)",
-               "BLOQUEADO": "⛔ Certificado com problema", "SEM CERTIFICADO": "❌ Sem certificado na pasta"}
+    titulos = {"OK": "Prontos para cifrar", "VENCIDO": "Certificado VENCIDO (será usado com aviso; recomendável renovar)",
+               "BLOQUEADO": "Certificado com problema", "SEM CERTIFICADO": "Sem certificado na pasta"}
     for k in ("OK", "VENCIDO", "BLOQUEADO", "SEM CERTIFICADO"):
         if grupos[k]:
             print(f"\n{titulos[k]}: {len(grupos[k])}")
@@ -145,11 +145,11 @@ def main(argv=None):
         print("\nCertificados sem responsável na planilha: "
               + ", ".join(f"{i.cn} (matrícula {i.matricula})" for i in res["sem_responsavel"]))
     for f, e in res["erros"]:
-        print(f"⚠ {f.name}: {e}")
+        print(f"[AVISO] {f.name}: {e}")
     for matricula, nome in res["conflitos"]:
-        print(f"⚠ chaves_publicas/{nome} já existe com outro conteúdo (não sobrescrito)")
+        print(f"[AVISO] chaves_publicas/{nome} já existe com outro conteúdo (não sobrescrito)")
     for unidade, atual, novo in res["divergentes"]:
-        print(f"⚠ {unidade}: CHAVE_PUBLICA já é '{atual}' (o certificado importado seria '{novo}'); mantido")
+        print(f"[AVISO] {unidade}: CHAVE_PUBLICA já é '{atual}' (o certificado importado seria '{novo}'); mantido")
     print(f"\nArquivos PEM {'gravados' if a.gravar else 'a gravar'}: {len(res['gravados'])} | "
           f"CHAVE_PUBLICA {'preenchida' if a.gravar else 'a preencher'}: {len(res['preenchidos'])}")
     if not a.gravar:

@@ -37,15 +37,15 @@ def main(argv):
     for r in rels:
         pl = dist.planejar(cfg, cad, r)
         if not pl.ok:
-            print(f"  ✗ {r.name}: BLOQUEADO (cadastro) — {'; '.join(pl.problemas)}  [não será enviado]")
+            print(f"  [X] {r.name}: BLOQUEADO (cadastro) — {'; '.join(pl.problemas)}  [não será enviado]")
             continue
         if pl.somente_teste:
-            print(f"  ✗ {r.name}: exceção de teste — envio real bloqueado  [não será enviado]")
+            print(f"  [X] {r.name}: exceção de teste — envio real bloqueado  [não será enviado]")
             continue
         dup = aud.ja_distribuido(sha256_arquivo(r), pl.unidade)
         cc = f"  (Cc: {cfg.email_copia})" if cfg.email_copia else ""
-        print(f"  ✓ {r.name} → {', '.join(pl.destinatarios_email)}{cc}"
-              + ("   ← JÁ DISTRIBUÍDO, será reenviado" if dup else ""))
+        print(f"  [OK] {r.name} -> {', '.join(pl.destinatarios_email)}{cc}"
+              + ("   <- JÁ DISTRIBUÍDO, será reenviado" if dup else ""))
         alvo.append((pl, dup))
 
     if not alvo:

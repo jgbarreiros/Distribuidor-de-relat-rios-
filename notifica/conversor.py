@@ -533,15 +533,15 @@ def write_txt(path: str, lines: list[str]):
 if GUI_AVAILABLE:
     class CSIRTApp(tk.Tk):
         """Interface desktop em Tkinter para execução autônoma."""
-        COLOR_BG = "#0f172a"
-        COLOR_SURFACE = "#1e293b"
-        COLOR_SURFACE_ALT = "#334155"
-        COLOR_PRIMARY = "#0284c7"
-        COLOR_PRIMARY_HOVER = "#0369a1"
-        COLOR_TEXT = "#f8fafc"
-        COLOR_TEXT_MUTED = "#94a3b8"
+        COLOR_BG = "#0d0d0d"
+        COLOR_SURFACE = "#1f1f1f"
+        COLOR_SURFACE_ALT = "#3a3a3a"
+        COLOR_PRIMARY = "#525252"
+        COLOR_PRIMARY_HOVER = "#404040"
+        COLOR_TEXT = "#f5f5f5"
+        COLOR_TEXT_MUTED = "#a3a3a3"
         COLOR_SUCCESS = "#10b981"
-        COLOR_TEXT_AREA = "#020617"
+        COLOR_TEXT_AREA = "#050505"
 
         def __init__(self):
             super().__init__()
@@ -572,9 +572,9 @@ if GUI_AVAILABLE:
             style.configure("HeaderSub.TLabel", background=self.COLOR_BG, foreground=self.COLOR_TEXT_MUTED, font=("Segoe UI", 10))
             style.configure("TEntry", fieldbackground=self.COLOR_BG, foreground=self.COLOR_TEXT, bordercolor=self.COLOR_SURFACE_ALT, insertcolor=self.COLOR_TEXT, padding=6)
             style.configure("TButton", background=self.COLOR_SURFACE_ALT, foreground=self.COLOR_TEXT, font=("Segoe UI", 9, "bold"), padding=(12, 6))
-            style.map("TButton", background=[("active", self.COLOR_PRIMARY), ("disabled", "#1e293b")], foreground=[("disabled", "#64748b")])
+            style.map("TButton", background=[("active", self.COLOR_PRIMARY), ("disabled", "#1f1f1f")], foreground=[("disabled", "#737373")])
             style.configure("Primary.TButton", background=self.COLOR_PRIMARY, foreground="#ffffff", font=("Segoe UI", 11, "bold"), padding=(20, 10))
-            style.map("Primary.TButton", background=[("active", self.COLOR_PRIMARY_HOVER), ("disabled", "#1e293b")], foreground=[("disabled", "#64748b")])
+            style.map("Primary.TButton", background=[("active", self.COLOR_PRIMARY_HOVER), ("disabled", "#1f1f1f")], foreground=[("disabled", "#737373")])
             style.configure("TRadiobutton", background=self.COLOR_SURFACE, foreground=self.COLOR_TEXT, font=("Segoe UI", 9))
             style.map("TRadiobutton", foreground=[("active", self.COLOR_PRIMARY)], background=[("active", self.COLOR_SURFACE)])
 
@@ -599,7 +599,7 @@ if GUI_AVAILABLE:
                     pass
 
             if not logo_loaded:
-                logo_label.configure(text="🛡️", font=("Segoe UI", 20, "bold"), fg=self.COLOR_PRIMARY, bg=self.COLOR_BG)
+                logo_label.configure(text="CSIRT", font=("Segoe UI", 14, "bold"), fg=self.COLOR_PRIMARY, bg=self.COLOR_BG)
             logo_label.pack(side="left", padx=(0, 12))
 
             header_text_frame = tk.Frame(header_frame, bg=self.COLOR_BG)
@@ -614,14 +614,14 @@ if GUI_AVAILABLE:
 
             sheets_frame = ttk.LabelFrame(self, text="  Mapeamento de Abas Detectadas  ")
             sheets_frame.pack(fill="x", padx=pad_x, pady=6, ipady=4)
-            ttk.Label(sheets_frame, text="⚠ Regra Ativa: A aba 'Geral' tem prioridade. Outras serão ignoradas se ela existir.", style="Muted.TLabel").pack(anchor="w", padx=12, pady=(6,0))
+            ttk.Label(sheets_frame, text="Regra Ativa: A aba 'Geral' tem prioridade. Outras serão ignoradas se ela existir.", style="Muted.TLabel").pack(anchor="w", padx=12, pady=(6,0))
 
             sheets_grid = tk.Frame(sheets_frame, bg=self.COLOR_SURFACE)
             sheets_grid.pack(fill="x", padx=12, pady=6)
 
             self.sheet_labels = {}
             sheet_items = [
-                ("geral", "⭐ Geral (Prioridade Máxima)"),
+                ("geral", "Geral (Prioridade Máxima)"),
                 ("webmail", "webmail.exemplo.org"),
                 ("ead", "ead.exemplo.org"),
                 ("portal", "portal.exemplo.org"),
@@ -630,7 +630,7 @@ if GUI_AVAILABLE:
 
             for idx, (kind, label_text) in enumerate(sheet_items):
                 r, c = divmod(idx, 2)
-                lbl = ttk.Label(sheets_grid, text=f"⚪ {label_text}", style="Muted.TLabel")
+                lbl = ttk.Label(sheets_grid, text=label_text, style="Muted.TLabel")
                 lbl.grid(row=r, column=c, sticky="w", padx=10, pady=4)
                 self.sheet_labels[kind] = lbl
 
@@ -638,7 +638,7 @@ if GUI_AVAILABLE:
             format_frame.pack(fill="x", padx=pad_x, pady=6, ipady=2)
 
             formats = [
-                ("auto", "⚡ Automático — Identificar e criar seções conforme os formatos de extração"),
+                ("auto", "Automático — Identificar e criar seções conforme os formatos de extração"),
                 ("1", "Formato 1 — Webmail/Externo (Login: email/matrícula, Senha: ...,Plaintext;)"),
                 ("2", "Formato 2 — CSV Padrão (Login,Email,Senha,URL)"),
                 ("3", "Formato 3 — Mapeamento URL (URL:Email/Matrícula:Senha)"),
@@ -657,7 +657,7 @@ if GUI_AVAILABLE:
             btn_container = tk.Frame(self, bg=self.COLOR_BG)
             btn_container.pack(fill="x", padx=pad_x, pady=10)
 
-            self.process_button = ttk.Button(btn_container, text="▶ PROCESSAR E CONVERTER", style="Primary.TButton", command=self.process)
+            self.process_button = ttk.Button(btn_container, text="PROCESSAR E CONVERTER", style="Primary.TButton", command=self.process)
             self.process_button.pack(fill="x", ipady=2)
 
             result_frame = ttk.LabelFrame(self, text="  Relatório de Processamento  ")
@@ -710,16 +710,16 @@ if GUI_AVAILABLE:
                     found_any.update(actual)
 
                 if has_geral:
-                    self.sheet_labels["geral"].configure(text="🟢 ⭐ GERAL (Ativa)", foreground=self.COLOR_SUCCESS)
+                    self.sheet_labels["geral"].configure(text="GERAL (Ativa)", foreground=self.COLOR_SUCCESS)
                     for k in ["webmail", "ead", "portal", "externo"]:
-                        self.sheet_labels[k].configure(text=f"⏸️ {k} (Ignorada)", foreground=self.COLOR_TEXT_MUTED)
+                        self.sheet_labels[k].configure(text=f"{k} (Ignorada)", foreground=self.COLOR_TEXT_MUTED)
                 else:
-                    self.sheet_labels["geral"].configure(text="⚪ Geral (ausente)", foreground=self.COLOR_TEXT_MUTED)
+                    self.sheet_labels["geral"].configure(text="Geral (ausente)", foreground=self.COLOR_TEXT_MUTED)
                     for expected, kind in SHEETS.items():
                         if expected.lower() in found_any:
-                            self.sheet_labels[kind].configure(text=f"🟢 {expected}", foreground=self.COLOR_SUCCESS)
+                            self.sheet_labels[kind].configure(text=expected, foreground=self.COLOR_SUCCESS)
                         else:
-                            self.sheet_labels[kind].configure(text=f"⚪ {expected} (ausente)", foreground=self.COLOR_TEXT_MUTED)
+                            self.sheet_labels[kind].configure(text=f"{expected} (ausente)", foreground=self.COLOR_TEXT_MUTED)
 
                 self.status_var.set(f"{len(self.input_files)} planilha(s) pronta(s) para processamento.")
             except Exception as exc:
@@ -802,11 +802,11 @@ if GUI_AVAILABLE:
 
                 report_text = "\n".join(summary)
                 self.set_result(report_text)
-                self.status_var.set("✅ Conversão concluída com sucesso!")
+                self.status_var.set("Conversão concluída com sucesso.")
                 messagebox.showinfo("Sucesso", f"Arquivo TXT gerado com sucesso!\n\nRegistros gerados: {valid_line_count}")
 
             except Exception as exc:
-                self.status_var.set("❌ Erro durante o processamento.")
+                self.status_var.set("Erro durante o processamento.")
                 self.set_result(f"ERRO DE PROCESSAMENTO:\n{exc}")
                 messagebox.showerror("Erro de Processamento", str(exc))
 

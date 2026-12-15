@@ -49,14 +49,14 @@ def _testar_login(s, cfg):
     print("Mecanismos de login (AUTH): " + (s.esmtp_features.get("auth", "") or "— nenhum anunciado"))
     try:
         s.login(cfg.smtp_user, cfg.smtp_password)
-        print(f"✅ Login aceito para {cfg.smtp_user}")
+        print(f"[OK] Login aceito para {cfg.smtp_user}")
         return True
     except smtplib.SMTPAuthenticationError as e:
-        print(f"❌ Login RECUSADO para {cfg.smtp_user} (código {e.smtp_code}). Confira usuário e senha.")
+        print(f"[ERRO] Login RECUSADO para {cfg.smtp_user} (código {e.smtp_code}). Confira usuário e senha.")
     except smtplib.SMTPNotSupportedError:
-        print("❌ Este servidor/porta não oferece login (AUTH). Tente a porta 587 ou 465 do servidor de e-mail.")
+        print("[ERRO] Este servidor/porta não oferece login (AUTH). Tente a porta 587 ou 465 do servidor de e-mail.")
     except (smtplib.SMTPException, OSError) as e:
-        print(f"❌ Login falhou para {cfg.smtp_user}: {type(e).__name__} "
+        print(f"[ERRO] Login falhou para {cfg.smtp_user}: {type(e).__name__} "
               "(o servidor encerrou a conexão; confira usuário e senha).")
     return False
 
@@ -66,14 +66,14 @@ def _diagnosticar_ssl(cfg):
     try:
         s = smtplib.SMTP_SSL(cfg.smtp_server, cfg.smtp_port, timeout=15, context=ctx)
     except ssl.SSLCertVerificationError as e:
-        print(f"❌ SSL falhou na verificação do certificado: {e.verify_message}")
+        print(f"[ERRO] SSL falhou na verificação do certificado: {e.verify_message}")
         print("   Opções: SMTP_CA_FILE=<certificado da AC que emitiu o do servidor>.")
         return False
     except (OSError, smtplib.SMTPException) as e:
-        print(f"❌ SSL não conectou: {type(e).__name__}: {e}")
+        print(f"[ERRO] SSL não conectou: {type(e).__name__}: {e}")
         return False
     try:
-        print(f"✅ SSL com verificação do certificado: OK ({s.sock.version()})")
+        print(f"[OK] SSL com verificação do certificado: OK ({s.sock.version()})")
         return _testar_login(s, cfg)
     finally:
         try:
@@ -87,12 +87,12 @@ def diagnosticar(cfg):
     print(f"Servidor: {host}:{port}  |  usuário: {'(nenhum — autenticação por IP)' if not cfg.smtp_user else 'configurado'}")
     from utilidades import email_valido
     print(f"Remetente (SMTP_FROM): {cfg.smtp_from or '(VAZIO — preencha)'}"
-          + ("" if email_valido(cfg.smtp_from) else "  ❌ não é um e-mail válido"))
+          + ("" if email_valido(cfg.smtp_from) else "  [ERRO] não é um e-mail válido"))
     try:
         socket.create_connection((host, port), 10).close()
-        print("✅ Porta acessível")
+        print("[OK] Porta acessível")
     except OSError as e:
-        print(f"❌ Não conectou: {e}")
+        print(f"[ERRO] Não conectou: {e}")
         return False
     if cfg.smtp_ssl:
         return _diagnosticar_ssl(cfg)
@@ -110,17 +110,17 @@ def diagnosticar(cfg):
             pass
     if not tem_starttls:
         if cfg.smtp_excecao_sem_tls:
-            print("⚠️  O servidor NÃO oferece STARTTLS. EXCEÇÃO AUTORIZADA para este servidor "
+            print("[AVISO] O servidor NÃO oferece STARTTLS. EXCEÇÃO AUTORIZADA para este servidor "
                   "(SMTP_SEM_TLS_PERMITIDO_PARA): o envio será sem TLS. O anexo .enc continua cifrado; "
                   "remetente, destinatários, assunto e corpo trafegam em claro.")
             if cfg.smtp_user:
-                print("❌ SMTP_USER está preenchido: credenciais não podem trafegar sem TLS.")
+                print("[ERRO] SMTP_USER está preenchido: credenciais não podem trafegar sem TLS.")
                 return False
             return True
-        print("❌ O servidor NÃO oferece STARTTLS nesta porta. Pela regra do projeto, envio sem TLS é proibido.")
+        print("[ERRO] O servidor NÃO oferece STARTTLS nesta porta. Pela regra do projeto, envio sem TLS é proibido.")
         print("   Exceção possível (só para um relay interno autorizado): SMTP_SEM_TLS_PERMITIDO_PARA=<servidor>.")
         return False
-    print("✅ STARTTLS oferecido")
+    print("[OK] STARTTLS oferecido")
     try:
         info, versao = _cert_info(host, port)
         subj = ", ".join("=".join(x[0]) for x in info.get("subject", ()))
@@ -129,7 +129,7 @@ def diagnosticar(cfg):
               f"  Validade: {info.get('notBefore')} a {info.get('notAfter')}\n"
               f"  Nomes: {info.get('subjectAltName', '—')}")
     except Exception as e:  # noqa: BLE001
-        print(f"⚠ Não foi possível ler o certificado: {type(e).__name__}: {e}")
+        print(f"[AVISO] Não foi possível ler o certificado: {type(e).__name__}: {e}")
     # Agora o teste real, com verificação (como o envio faz).
     s = smtplib.SMTP(host, port, timeout=15)
     try:
@@ -138,10 +138,10 @@ def diagnosticar(cfg):
         if cfg.smtp_tls_nome:
             s._host = cfg.smtp_tls_nome  # noqa: SLF001 nome esperado no certificado
         s.starttls(context=ctx)
-        print("✅ STARTTLS com verificação do certificado: OK")
+        print("[OK] STARTTLS com verificação do certificado: OK")
         return _testar_login(s, cfg)
     except ssl.SSLCertVerificationError as e:
-        print(f"❌ STARTTLS falhou na verificação do certificado: {e.verify_message}")
+        print(f"[ERRO] STARTTLS falhou na verificação do certificado: {e.verify_message}")
         print("   Opções: SMTP_CA_FILE=<certificado da AC que emitiu o do servidor> e/ou "
               "SMTP_TLS_NOME=<nome que está no certificado>.")
         return False
@@ -156,18 +156,18 @@ def enviar_teste(cfg, destino):
     from envio_email import EnviadorEmail
     from utilidades import email_valido
     if not email_valido(cfg.smtp_from):
-        print(f"❌ Remetente (SMTP_FROM) inválido: '{cfg.smtp_from}'. Nada foi enviado.")
+        print(f"[ERRO] Remetente (SMTP_FROM) inválido: '{cfg.smtp_from}'. Nada foi enviado.")
         return False
     if not email_valido(destino) or destino.lower().split("@")[0] in ("seu.email", "seu_endereco", "seu.nome.real"):
-        print(f"❌ Destino inválido ou de exemplo: '{destino}'. Use um endereço seu. Nada foi enviado.")
+        print(f"[ERRO] Destino inválido ou de exemplo: '{destino}'. Use um endereço seu. Nada foi enviado.")
         return False
     with tempfile.TemporaryDirectory() as d:
         enc = Path(d) / "TESTE-DISTRIBUIDOR.enc"
-        enc.write_bytes(b"ARQUIVO DE TESTE - NAO CONTEM DADOS. Distribuidor de Relatórios / CSIRT\n")
+        enc.write_bytes(b"ARQUIVO DE TESTE - NAO CONTEM DADOS. Distribuidor de Relatorios / CSIRT\n")
         ok, tent, erro = EnviadorEmail(cfg).enviar(
             destino, "[TESTE] Distribuidor de Relatórios – envio de teste",
             "Mensagem de TESTE do Distribuidor de Relatórios (CSIRT). O anexo não contém dados.\n", enc)
-    print(("✅ Aceito pelo servidor" if ok else f"❌ Falhou: {erro}") + f" (tentativas: {tent})")
+    print(("[OK] Aceito pelo servidor" if ok else f"[ERRO] Falhou: {erro}") + f" (tentativas: {tent})")
     print("Lembrete: aceito pelo servidor não confirma recebimento nem leitura.")
     return ok
 
@@ -194,9 +194,9 @@ def sondar(servidor, porta, remetente, destino, helos):
             resultados.append((rot, c2, msg))
         except (OSError, smtplib.SMTPException) as e:
             resultados.append((rot, None, f"{type(e).__name__}: {e}"))
-    print(f"Sondagem em {servidor}:{porta}  (remetente {remetente} → {destino}; nada é enviado)")
+    print(f"Sondagem em {servidor}:{porta}  (remetente {remetente} -> {destino}; nada é enviado)")
     for rot, cod, msg in resultados:
-        marca = "✅ ACEITARIA" if cod in (250, 251) else "❌ recusa"
+        marca = "[OK] ACEITARIA" if cod in (250, 251) else "[ERRO] recusa"
         print(f"  HELO {rot:<40} {marca}  {cod or ''} {msg[:110]}")
     return any(cod in (250, 251) for _, cod, _ in resultados)
 

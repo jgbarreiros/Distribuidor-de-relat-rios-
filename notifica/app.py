@@ -24,7 +24,7 @@ LOGO_PATH = "logo.png"
 
 st.set_page_config(
     page_title="Notifica", 
-    page_icon=LOGO_PATH if os.path.exists(LOGO_PATH) else "🛡️",
+    page_icon=LOGO_PATH if os.path.exists(LOGO_PATH) else None,
     layout="centered"
 )
 
@@ -45,13 +45,13 @@ st.markdown("""
 
     /* Fundo da Aplicação */
     .stApp {
-        background-color: #0f172a;
-        color: #f8fafc;
+        background-color: #0d0d0d;
+        color: #f5f5f5;
     }
 
     /* Títulos e Cabeçalho */
     h1 {
-        color: #f8fafc !important;
+        color: #f5f5f5 !important;
         font-weight: 700 !important;
         font-size: 2rem !important;
         margin: 0 !important;
@@ -59,7 +59,7 @@ st.markdown("""
     }
     
     .stCaption {
-        color: #94a3b8 !important;
+        color: #a3a3a3 !important;
         font-size: 0.9rem !important;
         margin-top: 0.2rem !important;
     }
@@ -73,39 +73,39 @@ st.markdown("""
 
     /* Area de Upload de Arquivos */
     section[data-testid="stFileUploader"] {
-        background-color: #1e293b;
-        border: 2px dashed #334155;
+        background-color: #1f1f1f;
+        border: 2px dashed #3a3a3a;
         border-radius: 10px;
         padding: 1rem;
         transition: border-color 0.2s ease;
     }
     section[data-testid="stFileUploader"]:hover {
-        border-color: #0284c7;
+        border-color: #525252;
     }
 
     /* Expanders */
     div[data-testid="stExpander"] {
-        background-color: #1e293b;
-        border: 1px solid #334155;
+        background-color: #1f1f1f;
+        border: 1px solid #3a3a3a;
         border-radius: 10px;
         overflow: hidden;
     }
     div[data-testid="stExpander"] summary {
-        color: #38bdf8 !important;
+        color: #d4d4d4 !important;
         font-weight: 600;
     }
 
     /* Selectbox */
     div[data-baseweb="select"] > div {
-        background-color: #1e293b !important;
-        border: 1px solid #334155 !important;
-        color: #f8fafc !important;
+        background-color: #1f1f1f !important;
+        border: 1px solid #3a3a3a !important;
+        color: #f5f5f5 !important;
         border-radius: 8px !important;
     }
 
     /* Botão Principal (Processar) */
     div.stButton > button[kind="primary"] {
-        background-color: #0284c7 !important;
+        background-color: #525252 !important;
         color: #ffffff !important;
         border: none !important;
         border-radius: 8px !important;
@@ -116,15 +116,15 @@ st.markdown("""
         transition: all 0.2s ease-in-out;
     }
     div.stButton > button[kind="primary"]:hover {
-        background-color: #0369a1 !important;
-        box-shadow: 0 4px 14px rgba(2, 132, 199, 0.4);
+        background-color: #404040 !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
     }
 
     /* Botão Secundário / Limpar */
     div.stButton > button[kind="secondary"] {
-        background-color: #334155 !important;
-        color: #f8fafc !important;
-        border: 1px solid #475569 !important;
+        background-color: #3a3a3a !important;
+        color: #f5f5f5 !important;
+        border: 1px solid #4d4d4d !important;
         border-radius: 8px !important;
         font-weight: 600 !important;
         width: 100%;
@@ -154,9 +154,9 @@ st.markdown("""
 
     /* Botão Sempre Visível no Cabeçalho */
     a[data-testid="stLinkButton"] {
-        background-color: #1e293b !important;
-        color: #38bdf8 !important;
-        border: 1px solid #0284c7 !important;
+        background-color: #1f1f1f !important;
+        color: #d4d4d4 !important;
+        border: 1px solid #525252 !important;
         border-radius: 8px !important;
         font-weight: 600 !important;
         text-align: center;
@@ -167,14 +167,14 @@ st.markdown("""
         transition: all 0.2s ease-in-out;
     }
     a[data-testid="stLinkButton"]:hover {
-        background-color: #0284c7 !important;
+        background-color: #525252 !important;
         color: #ffffff !important;
-        box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
 
     /* Divisores Visuais */
     hr {
-        border-color: #334155 !important;
+        border-color: #3a3a3a !important;
         margin: 1.2rem 0 !important;
     }
     </style>
@@ -201,7 +201,7 @@ with col_logo:
     if os.path.exists(LOGO_PATH):
         st.image(LOGO_PATH, width=64)
     else:
-        st.markdown("<h1 style='font-size: 38px; margin: 0; text-align: center;'>🛡️</h1>", unsafe_allow_html=True)
+        st.markdown("<h1 style='font-size: 24px; margin: 0; text-align: center;'>CSIRT</h1>", unsafe_allow_html=True)
 
 with col_title:
     st.title("Notifica")
@@ -222,7 +222,7 @@ uploaded_files = st.file_uploader(
 user_to_email = True
 if uploaded_files and any(f.name.lower().endswith(".txt") for f in uploaded_files):
     user_to_email = st.checkbox(
-        f"TXT: logins sem '@' (ex.: maria.souza) → tentar como 'login@{DOMINIO}' no SIEM",
+        f"TXT: logins sem '@' (ex.: maria.souza) -> tentar como 'login@{DOMINIO}' no SIEM",
         value=True,
         help=f"Logins que parecem nome de usuário recebem '@{DOMINIO}' para a consulta. Os que não existirem no "
              "SIEM aparecem como NÃO ENCONTRADO. Contas genéricas (admin, user...) e logins terminados em '.tr', "
@@ -231,14 +231,14 @@ if uploaded_files and any(f.name.lower().endswith(".txt") for f in uploaded_file
 
 # Painel de Mapeamento de Abas Detectadas
 if uploaded_files:
-    with st.expander("📋 Mapeamento de Abas Detectadas", expanded=True):
+    with st.expander("Mapeamento de Abas Detectadas", expanded=True):
         for f in uploaded_files:
             st.markdown(f"**Arquivo:** `{f.name}`")
             if f.name.lower().endswith(".txt"):
                 _raw = f.read()
                 f.seek(0)
                 _recs, _ = extract_txt(_raw.decode("utf-8-sig", errors="replace"), f.name, user_to_email)
-                st.write(f"📄 TXT (Login | Senha | URL) — **{len(_recs)}** registro(s) válido(s).")
+                st.write(f"TXT (Login | Senha | URL) — **{len(_recs)}** registro(s) válido(s).")
                 continue
             try:
                 wb_preview = load_workbook(filename=io.BytesIO(f.read()), read_only=True)
@@ -253,7 +253,7 @@ if uploaded_files:
                 if "geral" in actual_map:
                     mapping_info.append({
                         "Aba na Planilha": actual_map["geral"], 
-                        "Status": "✅ Mapeada (Geral)", 
+                        "Status": "Mapeada (Geral)", 
                     })
                 else:
                     for expected, kind in SHEETS.items():
@@ -261,7 +261,7 @@ if uploaded_files:
                         if expected_lower in actual_map:
                             mapping_info.append({
                                 "Aba na Planilha": actual_map[expected_lower], 
-                                "Status": f"✅ Mapeada ({kind})", 
+                                "Status": f"Mapeada ({kind})", 
                             })
 
                 mapped_names = [m["Aba na Planilha"] for m in mapping_info]
@@ -269,7 +269,7 @@ if uploaded_files:
                     if name not in mapped_names:
                         mapping_info.append({
                             "Aba na Planilha": name, 
-                            "Status": "⚠️ Ignorada", 
+                            "Status": "Ignorada", 
                         })
 
                 st.dataframe(mapping_info, width="stretch")
@@ -282,7 +282,7 @@ mode = st.selectbox(
     "Formato de Exportação TXT",
     options=["auto", "1", "2", "3", "4"],
     format_func=lambda x: {
-        "auto": "⚡ Automático (Separação por seções)",
+        "auto": "Automático (Separação por seções)",
         "1": "Formato 1 — Webmail/Externo",
         "2": "Formato 2 — CSV Padrão",
         "3": "Formato 3 — Mapeamento URL",
@@ -291,7 +291,7 @@ mode = st.selectbox(
 )
 
 # Execução do processamento
-if uploaded_files and st.button("▶ Processar Arquivos", type="primary"):
+if uploaded_files and st.button("Processar Arquivos", type="primary"):
     all_records, all_errors = [], []
 
     for uploaded_file in uploaded_files:
@@ -337,7 +337,7 @@ if uploaded_files and st.button("▶ Processar Arquivos", type="primary"):
 
 # Resultado do processamento (persistido em session_state)
 if st.session_state.errors:
-    with st.expander("⚠️ Inconsistências / Alertas de Leitura Encontrados", expanded=False):
+    with st.expander("Inconsistências / Alertas de Leitura Encontrados", expanded=False):
         for err in st.session_state.errors:
             st.warning(err)
 
@@ -347,14 +347,14 @@ if st.session_state.txt_content:
     col_dl, col_clr = st.columns(2)
     with col_dl:
         st.download_button(
-            label="📥 Baixar TXT Processado",
+            label="Baixar TXT Processado",
             data=st.session_state.txt_content,
             file_name="vazamentos_processados_notifica.txt",
             mime="text/plain",
             width="stretch",
         )
     with col_clr:
-        if st.button("🧹 Limpar tudo", width="stretch"):
+        if st.button("Limpar tudo", width="stretch"):
             st.session_state.uploader_key += 1
             for _k, _v in {"records": [], "txt_content": "", "errors": [], "processed": False, "es_result": None, "insert_msg": None, "prepared_rows": None, "prepared_all": None, "reports": None}.items():
                 st.session_state[_k] = _v
@@ -366,7 +366,7 @@ elif st.session_state.processed:
 # Consulta / Preparação no Elasticsearch
 # ---------------------------------------------------------------------------
 st.divider()
-st.subheader("🔎 Consulta e Preparação (Elasticsearch)")
+st.subheader("Consulta e Preparação (Elasticsearch)")
 st.caption(f"Verifica quem já foi notificado (índice {notifica_es.INDICE_NOTIFICADOS}) e traz os dados do SIEM "
            f"(índice {notifica_es.INDICE_USUARIOS}).")
 
@@ -400,7 +400,7 @@ else:
 
 if es_records:
     st.write(f"**{len(es_records)}** registros prontos para consulta.")
-    if st.button("▶ Consultar", type="primary", key="btn_es"):
+    if st.button("Consultar", type="primary", key="btn_es"):
         try:
             es = get_es()
             bar = st.progress(0.0, text="Consultando o Elasticsearch...")
@@ -473,7 +473,7 @@ if rows:
     styled = df.style.map(_color_user, subset=["User"]).map(_color_notificado, subset=["Notificado"])
     st.dataframe(styled, hide_index=True, width="stretch", height=min(36 * (len(df) + 1) + 3, 640))
 
-    with st.expander("⚙️ Opções de Preparar Notificação"):
+    with st.expander("Opções de Preparar Notificação"):
         include_notified = st.checkbox(
             "Incluir nos relatórios também os usuários já notificados", value=False, key="chk_incl_notified",
         )
@@ -486,21 +486,21 @@ if rows:
     b1, b2, b3 = st.columns(3)
     with b1:
         st.download_button(
-            "📄 Exportar para CSV",
+            "Exportar para CSV",
             data="\ufeff" + df.to_csv(index=False),
             file_name="resultados_processados.csv",
             mime="text/csv",
             width="stretch",
         )
     with b2:
-        if st.button("🧹 Limpar Dados", width="stretch", key="btn_clear_results"):
+        if st.button("Limpar Dados", width="stretch", key="btn_clear_results"):
             st.session_state.es_result = None
             st.session_state.prepared_rows = None
             st.session_state.insert_msg = None
             st.session_state.reports = None
             st.rerun()
     with b3:
-        if st.button("📋 Preparar Notificação", type="primary", width="stretch", key="btn_prepare"):
+        if st.button("Preparar Notificação", type="primary", width="stretch", key="btn_prepare"):
             st.session_state.prepared_rows = notifica_es.rows_to_prepara(rows)
             st.session_state.prepared_all = notifica_es.rows_to_prepara(rows, include_notified=True)
             st.session_state.insert_msg = None
@@ -527,13 +527,13 @@ if rows:
     if st.session_state.prepared_rows is not None:
         prepared = [{**r, "data_notificacao": date_str} for r in st.session_state.prepared_rows]
         st.divider()
-        st.markdown("### 📋 Preparar Notificação")
+        st.markdown("### Preparar Notificação")
 
         if st.session_state.insert_msg:
             ok, existing, errs = st.session_state.insert_msg
             st.success(f"{ok} registro(s) gravado(s). {existing} ignorado(s) (já registrados ou repetidos).")
             if errs:
-                with st.expander(f"⚠️ {len(errs)} erro(s) na gravação"):
+                with st.expander(f"{len(errs)} erro(s) na gravação"):
                     for e in errs:
                         st.code(e)
 
@@ -552,7 +552,7 @@ if rows:
             st.error(f"Não foi possível gerar os relatórios: {pkg['error']}")
             st.caption("Confira se template_relatorio.docx está na mesma pasta do app.py e se 'python-docx' está instalado.")
         else:
-            st.markdown("#### 📄 Um relatório por unidade")
+            st.markdown("#### Um relatório por unidade")
             if pkg["saved_dir"]:
                 st.success(f"{len(pkg['docs'])} unidade(s) — arquivos salvos em: `{pkg['saved_dir']}`")
             elif pkg["save_error"]:
@@ -562,7 +562,7 @@ if rows:
                            "Os .docx foram gerados normalmente; depois de instalar, clique em Preparar Notificação de novo.")
 
             st.download_button(
-                "📦 Baixar relatorio_notificacao.zip",
+                "Baixar relatorio_notificacao.zip",
                 data=pkg["zip"], file_name="relatorio_notificacao.zip", mime="application/zip",
                 key="dl_zip_all", width="stretch", type="primary",
             )
@@ -571,31 +571,31 @@ if rows:
                 c1, c2, c3 = st.columns([3, 1.3, 1.3], vertical_alignment="center")
                 c1.markdown(f"**{label}** — {relatorio.count_users(rws)} usuário(s)  \n`{nm}.pdf`")
                 c2.download_button(
-                    "📄 .docx", data=pkg["docs"][label], file_name=nm + ".docx",
+                    ".docx", data=pkg["docs"][label], file_name=nm + ".docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                     key=f"dl_docx_{i}", width="stretch",
                 )
                 if pkg["pdfs"]:
                     c3.download_button(
-                        "📕 .pdf", data=pkg["pdfs"][label], file_name=nm + ".pdf",
+                        ".pdf", data=pkg["pdfs"][label], file_name=nm + ".pdf",
                         mime="application/pdf", key=f"dl_pdf_{i}", width="stretch",
                     )
 
         if prepared:
             with st.expander("Exportar prepara.csv"):
                 st.download_button(
-                    "📥 Baixar prepara.csv",
+                    "Baixar prepara.csv",
                     data=notifica_es.rows_to_csv(prepared, notifica_es.PREPARA_FIELDS),
                     file_name="prepara.csv", mime="text/csv", width="stretch",
                 )
 
-            st.markdown("#### 💾 Registrar como notificados")
+            st.markdown("#### Registrar como notificados")
             st.caption(
                 f"Grava {len(prepared)} linha(s) no índice **{notifica_es.INDICE_NOTIFICADOS}** com a data {notif_date:%d/%m/%Y}. "
                 "O que já estiver registrado (mesmo usuário e mesmo site) é ignorado."
             )
             confirm = st.checkbox("Confirmo que estes usuários foram (ou serão) notificados e quero gravar no Elasticsearch")
-            if st.button("💾 Gravar no Elasticsearch", disabled=not confirm, key="btn_insert"):
+            if st.button("Gravar no Elasticsearch", disabled=not confirm, key="btn_insert"):
                 try:
                     es = get_es()
                     bar = st.progress(0.0, text="Verificando registros existentes...")

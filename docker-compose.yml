@@ -1,8 +1,8 @@
 # CSIRT — Notifica + Distribuidor numa única aplicação (portal com abas)
 #
-#   navegador ──HTTP:80──▶ nginx (lista de IPs) ─┬─ /              portal (abas)
-#                                                ├─ /notifica/     ▶ notifica:8501
-#                                                └─ /distribuidor/ ▶ distribuidor:8501
+#   navegador ──HTTP:80──> nginx (lista de IPs) ─┬─ /              portal (abas)
+#                                                ├─ /notifica/     > notifica:8501
+#                                                └─ /distribuidor/ > distribuidor:8501
 #
 # Antes do primeiro build: veja o README (arquivos notifica/.env e distribuidor/config/.env)
 # Subir:                    sudo docker compose up -d --build

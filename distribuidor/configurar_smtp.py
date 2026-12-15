@@ -70,7 +70,7 @@ def main():
                "SMTP_USE_SSL": "true" if porta == "465" else "false"}
     backup = atualizar_env(ENV, valores)
     senha = None  # noqa: F841 (não manter em memória)
-    print(f"✅ config/.env atualizado (permissão 600)." + (f" Backup: {backup.name}" if backup else ""))
+    print(f"[OK] config/.env atualizado (permissão 600)." + (f" Backup: {backup.name}" if backup else ""))
     print("   Exceção 'sem TLS' e SMTP_HELO removidas: o envio autenticado exige TLS.\n")
     print("Diagnóstico (não envia e-mail):")
     os.execv(sys.executable, [sys.executable, str(BASE / "testar_smtp.py")])

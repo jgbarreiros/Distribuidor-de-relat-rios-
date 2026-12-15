@@ -13,7 +13,7 @@ from envio_email import EnviadorEmail
 
 LOGO = Path(__file__).resolve().parent / "assets" / "logo.png"
 st.set_page_config(page_title="Distribuidor de Relatórios",
-                   page_icon=str(LOGO) if LOGO.is_file() else "🔐", layout="wide")
+                   page_icon=str(LOGO) if LOGO.is_file() else None, layout="wide")
 
 # Sempre modo escuro, com a mesma paleta do painel.
 CSS = """
@@ -21,46 +21,46 @@ CSS = """
 #MainMenu, footer {visibility: hidden;}
 [data-testid="stHeader"] {background: transparent;}
 [data-testid="stToolbar"] {display: none;}
-.stApp {background-color: #0f172a; color: #f8fafc;}
+.stApp {background-color: #0d0d0d; color: #f5f5f5;}
 .block-container {padding-top: 2rem; max-width: 1250px;}
-h1, h2, h3, h4 {color: #f8fafc !important;}
+h1, h2, h3, h4 {color: #f5f5f5 !important;}
 h1 {font-size: 2rem !important;}
-hr {border-color: #334155 !important;}
-[data-testid="stSidebar"] {background-color: #111c33; border-right: 1px solid #1e293b;}
-[data-testid="stCaptionContainer"], .small {color: #94a3b8 !important;}
+hr {border-color: #3a3a3a !important;}
+[data-testid="stSidebar"] {background-color: #141414; border-right: 1px solid #1f1f1f;}
+[data-testid="stCaptionContainer"], .small {color: #a3a3a3 !important;}
 .small {font-size: .85rem;}
-code {color: #7dd3fc !important; background: #0b1324 !important;}
+code {color: #e5e5e5 !important; background: #0a0a0a !important;}
 
 [data-testid="stFileUploader"] section, [data-testid="stFileUploaderDropzone"] {
-    background-color: #1e293b; border: 2px dashed #334155; border-radius: 10px;}
-[data-testid="stFileUploaderDropzone"]:hover {border-color: #0284c7;}
-[data-testid="stExpander"] details {background-color: #1e293b; border: 1px solid #334155; border-radius: 10px;}
-[data-testid="stExpander"] summary {color: #38bdf8;}
+    background-color: #1f1f1f; border: 2px dashed #3a3a3a; border-radius: 10px;}
+[data-testid="stFileUploaderDropzone"]:hover {border-color: #525252;}
+[data-testid="stExpander"] details {background-color: #1f1f1f; border: 1px solid #3a3a3a; border-radius: 10px;}
+[data-testid="stExpander"] summary {color: #d4d4d4;}
 [data-baseweb="select"] > div, [data-baseweb="input"], .stTextInput input {
-    background-color: #1e293b !important; border-color: #334155 !important; color: #f8fafc !important;}
-[data-testid="stVerticalBlockBorderWrapper"] {border-color: #334155 !important; border-radius: 12px;}
+    background-color: #1f1f1f !important; border-color: #3a3a3a !important; color: #f5f5f5 !important;}
+[data-testid="stVerticalBlockBorderWrapper"] {border-color: #3a3a3a !important; border-radius: 12px;}
 
 .stButton > button, .stDownloadButton > button {border-radius: 8px; font-weight: 600; transition: .15s;}
-.stButton > button[kind="primary"] {background-color: #0284c7; border: 1px solid #0284c7; color: #fff;}
-.stButton > button[kind="primary"]:hover {background-color: #0369a1; border-color: #0369a1;}
-.stButton > button[kind="primary"]:disabled {background-color: #1e3a5f; border-color: #1e3a5f; color: #94a3b8;}
-.stButton > button[kind="secondary"] {background-color: #334155; border: 1px solid #334155; color: #f8fafc;}
+.stButton > button[kind="primary"] {background-color: #525252; border: 1px solid #525252; color: #fff;}
+.stButton > button[kind="primary"]:hover {background-color: #404040; border-color: #404040;}
+.stButton > button[kind="primary"]:disabled {background-color: #2a2a2a; border-color: #2a2a2a; color: #a3a3a3;}
+.stButton > button[kind="secondary"] {background-color: #3a3a3a; border: 1px solid #3a3a3a; color: #f5f5f5;}
 .stButton > button[kind="secondary"]:hover {background-color: #ef4444; border-color: #ef4444; color: #fff;}
 .stDownloadButton > button {background-color: #10b981; border: 1px solid #10b981; color: #fff;}
 .stDownloadButton > button:hover {background-color: #059669; border-color: #059669;}
 
 .cards {display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 4px 0 16px 0;}
-.card {background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 14px 16px;}
-.card .n {font-size: 2rem; font-weight: 700; color: #38bdf8; line-height: 1.1;}
-.card .l {color: #94a3b8; font-size: .85rem;}
+.card {background: #1f1f1f; border: 1px solid #3a3a3a; border-radius: 12px; padding: 14px 16px;}
+.card .n {font-size: 2rem; font-weight: 700; color: #d4d4d4; line-height: 1.1;}
+.card .l {color: #a3a3a3; font-size: .85rem;}
 .card.bad .n {color: #f87171;} .card.good .n {color: #34d399;}
 .badge {display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600;}
 .b-ok {background: #064e3b; color: #6ee7b7;} .b-bad {background: #7f1d1d; color: #fecaca;}
-.b-warn {background: #78350f; color: #fde68a;} .b-info {background: #0c4a6e; color: #bae6fd;}
+.b-warn {background: #78350f; color: #fde68a;} .b-info {background: #262626; color: #e5e5e5;}
 .step {display: flex; gap: 10px; margin: 6px 0 16px 0;}
-.step div {flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: #1e293b;
-           color: #94a3b8; font-weight: 600; font-size: .9rem; border: 1px solid #334155;}
-.step div.on {background: #0284c7; color: #fff; border-color: #0284c7;}
+.step div {flex: 1; text-align: center; padding: 8px; border-radius: 10px; background: #1f1f1f;
+           color: #a3a3a3; font-weight: 600; font-size: .9rem; border: 1px solid #3a3a3a;}
+.step div.on {background: #525252; color: #fff; border-color: #525252;}
 .step div.done {background: #064e3b; color: #6ee7b7; border-color: #065f46;}
 </style>
 """
@@ -106,9 +106,9 @@ st.divider()
 # ---------------- barra lateral ----------------
 st.sidebar.title("Menu")
 # A Distribuição é a função principal: é a primeira opção e abre por padrão.
-pagina = st.sidebar.radio("Ir para", ["📤 Distribuição", "📊 Painel", "👥 Unidades", "🕑 Histórico"],
+pagina = st.sidebar.radio("Ir para", ["Distribuição", "Painel", "Unidades", "Histórico"],
                           label_visibility="collapsed")
-if st.sidebar.button("🔄 Recarregar planilha e chaves", width="stretch"):
+if st.sidebar.button("Recarregar planilha e chaves", width="stretch"):
     st.rerun()
 
 cifrador_ok = True  # cifra feita pela biblioteca cryptography (sem ferramenta externa)
@@ -119,9 +119,9 @@ st.sidebar.markdown("**Ambiente**")
 for ok, txt in [(cifrador_ok, "Criptografia (cryptography)"),
                 (smtp_ok, "Servidor de e-mail" + ("" if _email_ok(cfg.smtp_from) or not cfg.smtp_server else " (SMTP_FROM inválido)")),
                 (cfg.planilha.is_file(), "Planilha de Unidades")]:
-    st.sidebar.markdown(f"{'✅' if ok else '❌'} {txt}")
+    st.sidebar.markdown(f"{'[OK]' if ok else '[FALTA]'} {txt}")
 if smtp_sem_tls:
-    st.sidebar.warning(f"⚠️ E-mail SEM TLS (exceção autorizada para {cfg.smtp_server}). "
+    st.sidebar.warning(f"E-mail SEM TLS (exceção autorizada para {cfg.smtp_server}). "
                        "O .enc segue cifrado; assunto e destinatários trafegam em claro.")
 if not (cifrador_ok and smtp_ok):
     st.sidebar.caption("Ajuste config/.env (veja config/.env.example).")
@@ -185,18 +185,18 @@ elif pagina.endswith("Unidades"):
 
     def _cert_txt(c, r):
         if not r or not r.chave_path:
-            return "❌ falta"
+            return "falta"
         if any("VENCIDO" in p for p in c.problemas):
-            return f"⛔ vencido {r.cert.fim:%d/%m/%Y}" if r.cert else "⛔ vencido"
+            return f"vencido {r.cert.fim:%d/%m/%Y}" if r.cert else "vencido"
         if c.somente_teste and r.cert:
-            return f"🧪 TESTE: {r.cert.cn.split(' - ')[0]} (matrícula {r.cert.matricula})"
+            return f"TESTE: {r.cert.cn.split(' - ')[0]} (matrícula {r.cert.matricula})"
         if any("VENCIDO" in a_ for a_ in c.avisos):
-            return f"⚠️ VENCIDO {r.cert.fim:%d/%m/%Y} (usado)" if r.cert else "⚠️ vencido (usado)"
+            return f"VENCIDO {r.cert.fim:%d/%m/%Y} (usado)" if r.cert else "vencido (usado)"
         if any(("Certificado" in p or "ilegível" in p) for p in c.problemas):
-            return "⛔ problema"
+            return "problema"
         if r.cert:
-            return ("⚠️" if c.avisos else "✅") + f" até {r.cert.fim:%d/%m/%Y}"
-        return "✅"
+            return ("com aviso, até" if c.avisos else "válido até") + f" {r.cert.fim:%d/%m/%Y}"
+        return "OK"
 
     def _resumo(c):
         r = c.responsaveis[0] if c.responsaveis else None
@@ -205,7 +205,7 @@ elif pagina.endswith("Unidades"):
                 "Matrícula": info.get("MATRICULA", ""), "Região": c.info.get("REGIAO", ""),
                 "E-mail da unidade": c.email_unidade or "—",
                 "Certificado": _cert_txt(c, r),
-                "Situação": "🧪 só teste" if (c.somente_teste and not c.problemas) else "✅ pronto" if not c.problemas else f"⚠️ {len(c.problemas)} pendência(s)"}
+                "Situação": "só teste" if (c.somente_teste and not c.problemas) else "pronto" if not c.problemas else f"{len(c.problemas)} pendência(s)"}
 
     f1, f2, f3 = st.columns([3, 2, 1])
     busca = f1.text_input("Buscar unidade, responsável, matrícula ou e-mail", placeholder="ex.: ALFA")
@@ -231,7 +231,7 @@ elif pagina.endswith("Unidades"):
         r = c.responsavel
         n += 1
         marca = badge("BLOQUEADO") if c.problemas else '<span class="badge b-ok">Pronto</span>'
-        with st.expander(f"{c.nome}  —  {'⚠️ pendência' if c.problemas else '✅ pronto'}"):
+        with st.expander(f"{c.nome}  —  {'pendência' if c.problemas else 'pronto'}"):
             st.markdown(marca, unsafe_allow_html=True)
             for p in c.problemas:
                 st.error(p)
@@ -284,7 +284,7 @@ elif pagina.endswith("Distribuição"):
     na_entrada = [f for f in Path(p).iterdir() if f.is_file() and not f.name.startswith(".")] \
         if Path(p).is_dir() else []
     tem_estado = any(st.session_state.get(k) for k in ("resumo", "teste_cripto"))
-    if cab2.button("🧹 Limpar", width="stretch", disabled=not (na_entrada or tem_estado),
+    if cab2.button("Limpar", width="stretch", disabled=not (na_entrada or tem_estado),
                    help="Remove os relatórios da pasta de entrada e zera os resultados "
                         "desta tela. Não altera nada já cifrado/enviado nem o histórico."):
         st.session_state["confirmar_limpeza"] = True
@@ -314,7 +314,7 @@ elif pagina.endswith("Distribuição"):
 
     # ---- seleção dos relatórios pela interface ----
     with st.container(border=True):
-        st.markdown("#### 📂 Selecionar relatórios")
+        st.markdown("#### Selecionar relatórios")
         st.caption("Escolha um ou mais arquivos no padrão UN-<NOME>.<ext> (ex.: UN-ALFA.pdf). "
                    "Eles são copiados para a pasta de entrada acima; nada é cifrado ou enviado nesta etapa.")
         chave_up = f"upload_{st.session_state.get('upload_n', 0)}"
@@ -327,11 +327,11 @@ elif pagina.endswith("Distribuição"):
                 c = cad.obter(nome_unidade) if nome_unidade else None
                 r = c.responsaveis[0] if c and c.responsaveis else None
                 previa.append({"Arquivo": Path(f.name).name, "Unidade": nome_unidade or "— fora do padrão",
-                               "No cadastro": "✅" if c else "❌", "Responsável": r.nome if r else "—",
+                               "No cadastro": "Sim" if c else "Não", "Responsável": r.nome if r else "—",
                                "E-mail da unidade": c.email_unidade if c and c.email_unidade else "—",
                                "Tamanho": f"{f.size / 1024:,.0f} KB"})
             st.dataframe(pd.DataFrame(previa), width="stretch", hide_index=True)
-            if st.button(f"📥 Adicionar {len(enviados)} arquivo(s) à pasta de entrada", type="primary"):
+            if st.button(f"Adicionar {len(enviados)} arquivo(s) à pasta de entrada", type="primary"):
                 msgs = []
                 for f in enviados:
                     ok, m = dist.adicionar_relatorio(Path(p), f.name, f.getvalue())
@@ -369,7 +369,7 @@ elif pagina.endswith("Distribuição"):
     for pl in planos:
         with st.container(border=True):
             c1, c2 = st.columns([4, 1])
-            c1.markdown(f"**{escape(pl.arquivo.name)}** → unidade **{escape(pl.unidade or '?')}**")
+            c1.markdown(f"**{escape(pl.arquivo.name)}** -> unidade **{escape(pl.unidade or '?')}**")
             if pl.ok:
                 if c2.checkbox("Enviar", value=True, key=f"sel_{pl.arquivo.name}"):
                     selecionados.append(pl)
@@ -381,12 +381,12 @@ elif pagina.endswith("Distribuição"):
                             unsafe_allow_html=True)
                 for a in pl.avisos:
                     if "EXCEÇÃO DE TESTE" in a:
-                        st.warning("🧪 " + a)
+                        st.warning(a)
                     elif "VENCIDO" in a:
-                        st.warning("⚠️ " + a + ". O responsável só conseguirá abrir o .enc se ainda "
+                        st.warning(a + ". O responsável só conseguirá abrir o .enc se ainda "
                                    "tiver a chave privada desse certificado.")
                     else:
-                        st.caption("ℹ️ " + a)
+                        st.caption(a)
             else:
                 st.markdown('<span class="badge b-bad">Bloqueado</span>', unsafe_allow_html=True)
                 for pr in pl.problemas:
@@ -394,7 +394,7 @@ elif pagina.endswith("Distribuição"):
 
     # ---- Prévia do e-mail (o mesmo texto que será enviado) ----
     if selecionados:
-        with st.expander("👁️ Prévia do e-mail"):
+        with st.expander("Prévia do e-mail"):
             import base64
             from envio_email import montar_html
             escolhido = st.selectbox("UNIDADE", [pl.unidade for pl in selecionados], key="previa_unidade")
@@ -415,10 +415,10 @@ elif pagina.endswith("Distribuição"):
                 st.text(corpo_p)
 
     # ---- TESTE: só criptografar, sem e-mail ----
-    with st.expander("🧪 Teste: só criptografar (sem enviar e-mail)"):
+    with st.expander("Teste: só criptografar (sem enviar e-mail)"):
         st.caption("Cifra com as chaves reais e grava o .enc em processados/TESTE/ para você "
                    "baixar e conferir. Nenhum e-mail é enviado, e o teste não impede o envio real depois.")
-        if st.button("🔐 Só criptografar (teste)", disabled=not (cifrador_ok and selecionados)):
+        if st.button("Só criptografar (teste)", disabled=not (cifrador_ok and selecionados)):
             barra, saida = st.progress(0.0), []
             for i, pl in enumerate(selecionados, 1):
                 with st.spinner(f"Criptografando {pl.arquivo.name}…"):
@@ -433,7 +433,7 @@ elif pagina.endswith("Distribuição"):
                 dados = Path(enc).read_bytes()
                 c1, c2 = st.columns([3, 1])
                 c1.caption(f"{Path(enc).name} · {len(dados):,} bytes · em {Path(enc).parent}")
-                c2.download_button("⬇️ Baixar .enc", dados, file_name=Path(enc).name,
+                c2.download_button("Baixar .enc", dados, file_name=Path(enc).name,
                                    mime="application/octet-stream", key=f"dl_{enc}")
 
     # ---------------- 2 · Enviar ----------------
@@ -441,13 +441,13 @@ elif pagina.endswith("Distribuição"):
     if not smtp_ok:
         st.error("Servidor de e-mail não configurado (SMTP_SERVER e SMTP_FROM).")
     if smtp_sem_tls:
-        st.warning(f"⚠️ O servidor {cfg.smtp_server} não oferece TLS: o envio será SEM TLS "
+        st.warning(f"O servidor {cfg.smtp_server} não oferece TLS: o envio será SEM TLS "
                    "(exceção autorizada). O anexo .enc continua cifrado, mas remetente, "
                    "destinatários, assunto e corpo do e-mail trafegam em claro na rede.")
     envio_real = [pl for pl in selecionados if not pl.somente_teste]
     sel_venc = [pl for pl in envio_real if any("VENCIDO" in a for a in pl.avisos)]
     if sel_venc:
-        st.warning("⚠️ **Certificado vencido** em " + ", ".join(pl.unidade for pl in sel_venc)
+        st.warning("**Certificado vencido** em " + ", ".join(pl.unidade for pl in sel_venc)
                    + ". Esses relatórios serão cifrados e enviados mesmo assim; o aviso fica registrado "
                    "na auditoria.")
     n_dest = sum(len(pl.destinatarios_email) for pl in envio_real)
@@ -462,7 +462,7 @@ elif pagina.endswith("Distribuição"):
                      + (" (sem TLS, exceção autorizada)" if smtp_sem_tls else "")
                      + (f", inclusive com certificado vencido ({len(sel_venc)})" if sel_venc else ""),
                      key=chave_conf, disabled=not envio_real)
-    go = st.button(f"🚀 Criptografar e enviar ({len(envio_real)})", type="primary",
+    go = st.button(f"Criptografar e enviar ({len(envio_real)})", type="primary",
                    disabled=not (ok and cifrador_ok and smtp_ok and envio_real))
     if go:
         env, barra, linhas = EnviadorEmail(cfg), st.progress(0.0), []
@@ -480,7 +480,7 @@ elif pagina.endswith("Distribuição"):
             for n, s, e in st.session_state["resumo"]:
                 st.markdown(f"**{escape(n)}** &nbsp; {badge(s)} &nbsp; {escape(e)}", unsafe_allow_html=True)
             st.caption("Envio aceito pelo servidor não confirma recebimento nem leitura. Falhas podem ser "
-                       "reenviadas no Histórico, sem nova criptografia. Use 🧹 Limpar para iniciar "
+                       "reenviadas no Histórico, sem nova criptografia. Use Limpar para iniciar "
                        "uma nova distribuição.")
 
 # ---------------- HISTÓRICO ----------------
@@ -511,7 +511,7 @@ else:
                                            "Tentativas": e["tentativas"], "Erro": e["erro"]} for e in envs]),
                             width="stretch", hide_index=True)
             if o["status"] == "ENVIO_PARCIAL":
-                if st.button("🔁 Reenviar somente as falhas", key=f"re_{o['id']}"):
+                if st.button("Reenviar somente as falhas", key=f"re_{o['id']}"):
                     r = dist.reenviar_falhas(cfg, aud, o["id"], EnviadorEmail(cfg))
                     (st.success if r.status == "CONCLUIDO" else st.error)(f"{r.status} {'; '.join(r.erros)}")
             with st.popover("Linha do tempo"):
